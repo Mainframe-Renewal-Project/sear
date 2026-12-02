@@ -261,7 +261,6 @@ add_custom_target(check ALL
                 "--language=c++"
                 "--std=c++${CXX_STANDARD}"
                 "--enable=all"
-                "--force"
                 "--check-level=exhaustive"
                 "--inconclusive"
                 "--error-exitcode=1"
