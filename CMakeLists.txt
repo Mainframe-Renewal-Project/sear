@@ -258,6 +258,7 @@ add_custom_target(check ALL
                 "--suppress='missingIncludeSystem'"
                 "--suppress='useStlAlgorithm'"
                 "--suppress=*:${CMAKE_CURRENT_SOURCE_DIR}/externals/*"
+                "--suppress=unmatchedSuppression:${CMAKE_CURRENT_SOURCE_DIR}/externals/*"
                 "--inline-suppr"
                 "--language=c++"
                 "--std=c++${CXX_STANDARD}"
