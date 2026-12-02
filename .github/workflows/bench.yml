@@ -1,5 +1,7 @@
 name: Benchmark Test
 on: [pull_request]
+permissions:
+  contents: read
 
 jobs:
   benchmark:
