@@ -257,7 +257,6 @@ add_custom_target(check ALL
     COMMAND "cppcheck"
                 "--suppress='missingIncludeSystem'"
                 "--suppress='useStlAlgorithm'"
-                "--suppress=*:${CMAKE_CURRENT_SOURCE_DIR}/externals/*"
                 "--inline-suppr"
                 "--language=c++"
                 "--std=c++${CXX_STANDARD}"
@@ -280,6 +279,7 @@ add_custom_target(check ALL
                 "-I${CMAKE_CURRENT_SOURCE_DIR}/externals/pugixml"
                 "-I${CMAKE_CURRENT_SOURCE_DIR}/tests/zoslib"
                 "-I${CMAKE_CURRENT_BINARY_DIR}/sear"
+                "-i${CMAKE_CURRENT_SOURCE_DIR}/externals"
                 "${CMAKE_CURRENT_SOURCE_DIR}/sear"
 )
 
