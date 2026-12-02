@@ -3,6 +3,7 @@
 #include <arpa/inet.h>
 
 #include <memory>
+#include <nlohmann/json-schema.hpp>
 #include <nlohmann/json.hpp>
 
 #include "irrsmo00.hpp"
@@ -13,6 +14,7 @@
 #include "profile_extractor.hpp"
 #include "profile_post_processor.hpp"
 #include "sear_error.hpp"
+#include "sear_schema.hpp"
 #include "xml_generator.hpp"
 #include "xml_parser.hpp"
 
@@ -48,10 +50,10 @@ static bool handle_nodejs_duplicate_add_result(SecurityRequest &request) {
 }
 #endif
 
-const nlohmann::json_schema::json_validator &SecurityAdmin::schemaValidator() {
+static void validateRequestSchema(const nlohmann::json &request_json) {
   static const nlohmann::json schema = SEAR_SCHEMA;
   static const nlohmann::json_schema::json_validator validator{schema};
-  return validator;
+  validator.validate(request_json);
 }
 
 SecurityAdmin::SecurityAdmin(sear_result_t *p_result, bool debug) {
@@ -76,7 +78,7 @@ void SecurityAdmin::makeRequest(const char *p_request_json_string, int length) {
 
     Logger::getInstance().debug("Validating parameters ...");
     try {
-      schemaValidator().validate(request_json);
+      validateRequestSchema(request_json);
     } catch (const std::exception &ex) {
       request_.setSEARReturnCode(8);
       throw SEARError(
