@@ -158,7 +158,7 @@ function createNodeGypNodeDir(nodeRoot) {
     linkOrCopyFile(includeCommonGypi, path.join(nodeGypNodeDir, 'common.gypi'));
     linkOrCopyDirectory(includeNodeDir, path.join(nodeGypNodeDir, 'include', 'node'));
 
-    console.warn(`Using local Node headers from ${includeNodeDir}`);
+    console.warn('Using local Node headers from the current Node installation');
 
     return nodeGypNodeDir;
 }
@@ -200,24 +200,24 @@ function buildEnv(overrides) {
         env.npm_config_nodedir = process.env.SEAR_NODE_NODEDIR;
     } else if (process.env.SEAR_NODE_NODEDIR && isNodeInstallDir(process.env.SEAR_NODE_NODEDIR) && currentNodeDir) {
         console.warn(
-            `Using Node headers from SEAR_NODE_NODEDIR (${process.env.SEAR_NODE_NODEDIR}); generated ${currentNodeDir}`
+            'Using headers from SEAR_NODE_NODEDIR; generated a compatible local Node header directory'
         );
         env.npm_config_nodedir = currentNodeDir;
     } else if (process.env.SEAR_NODE_NODEDIR && currentNodeDir) {
         console.warn(
-            `Ignoring unusable SEAR_NODE_NODEDIR (${process.env.SEAR_NODE_NODEDIR}); using ${currentNodeDir}`
+            'Ignoring unusable SEAR_NODE_NODEDIR; using compatible local Node headers'
         );
         env.npm_config_nodedir = currentNodeDir;
     } else if (process.env.SEAR_NODE_NODEDIR) {
-        console.warn(`Ignoring unusable SEAR_NODE_NODEDIR (${process.env.SEAR_NODE_NODEDIR})`);
+        console.warn('Ignoring unusable SEAR_NODE_NODEDIR');
         delete env.npm_config_nodedir;
     } else if (configuredNodeDir && !isUsableNodeGypDir(configuredNodeDir) && currentNodeDir) {
         console.warn(
-            `Ignoring stale npm_config_nodedir (${configuredNodeDir}); using ${currentNodeDir}`
+            'Ignoring stale npm_config_nodedir; using compatible local Node headers'
         );
         env.npm_config_nodedir = currentNodeDir;
     } else if (configuredNodeDir && !isUsableNodeGypDir(configuredNodeDir)) {
-        console.warn(`Ignoring stale npm_config_nodedir (${configuredNodeDir})`);
+        console.warn('Ignoring stale npm_config_nodedir');
         delete env.npm_config_nodedir;
     } else if (!configuredNodeDir && currentNodeDir) {
         env.npm_config_nodedir = currentNodeDir;
