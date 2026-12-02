@@ -48,6 +48,12 @@ static bool handle_nodejs_duplicate_add_result(SecurityRequest &request) {
 }
 #endif
 
+const nlohmann::json_schema::json_validator &SecurityAdmin::schemaValidator() {
+  static const nlohmann::json schema = SEAR_SCHEMA;
+  static const nlohmann::json_schema::json_validator validator{schema};
+  return validator;
+}
+
 SecurityAdmin::SecurityAdmin(sear_result_t *p_result, bool debug) {
   Logger::getInstance().setDebug(debug);
   request_ = SecurityRequest(p_result);
@@ -70,7 +76,7 @@ void SecurityAdmin::makeRequest(const char *p_request_json_string, int length) {
 
     Logger::getInstance().debug("Validating parameters ...");
     try {
-      SEAR_SCHEMA_VALIDATOR.validate(request_json);
+      schemaValidator().validate(request_json);
     } catch (const std::exception &ex) {
       request_.setSEARReturnCode(8);
       throw SEARError(

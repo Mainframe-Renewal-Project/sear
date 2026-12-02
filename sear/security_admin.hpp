@@ -13,13 +13,10 @@
 #include "security_request.hpp"
 
 namespace SEAR {
-static const nlohmann::json SEAR_SCHEMA_JSON = SEAR_SCHEMA;
-static const nlohmann::json_schema::json_validator SEAR_SCHEMA_VALIDATOR{
-    SEAR_SCHEMA_JSON};
-
 class SecurityAdmin {
  private:
   SecurityRequest request_;
+  static const nlohmann::json_schema::json_validator &schemaValidator();
   void doExtract(Extractor &extractor);
   void doAddAlterDelete();
   void doAddAlterDeleteKeyring(KeyringModifier &modifier);
