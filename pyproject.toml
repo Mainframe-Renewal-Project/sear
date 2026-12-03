@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pysear"
-requires-python = ">= 3.12"
+requires-python = ">= 3.14"
 authors = [
     { name = "Bobby Tjassens Keiser", email = "bobby.tjassens.keiser@y-innovate-it.com" },
     { name = "Emma Skovgard", email = "emmaskovgaard@dinoframe.io" },
@@ -31,8 +31,8 @@ classifiers = [
     "Programming Language :: C++",
     'Programming Language :: Python',
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     'Programming Language :: Python :: 3 :: Only',
     "Programming Language :: Python :: Implementation :: CPython",
     "Programming Language :: Python :: Implementation :: PyPy",
