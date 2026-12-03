@@ -1,6 +1,6 @@
 {
   "name": "@mainframe-renewal-project/searjs",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "A unified and standardized interface to RACF callable services on z/OS.",
   "main": "nodejs/sear/index.js",
   "types": "nodejs/sear/index.d.ts",
